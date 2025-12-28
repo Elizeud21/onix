@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>Onix Psicologia | Conecte pacientes e psicólogos</title>
+</head>
+<body>
+    <header class="top-nav">
+        <div class="brand">
+            <span class="brand-mark">Onix</span>
+            <span class="brand-sub">Psicologia</span>
+        </div>
+        <nav>
+            <a href="#plataforma">Plataforma</a>
+            <a href="#fluxo">Fluxo</a>
+            <a href="#dados">Dados</a>
+            <a href="#seguranca">Segurança</a>
+        </nav>
+        <div class="nav-actions">
+            <a class="ghost" href="#">Sou psicólogo</a>
+            <a class="primary" href="#">Sou paciente</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="plataforma">
+            <div class="hero-copy">
+                <p class="eyebrow">Clínica virtual completa</p>
+                <h1>Conecte pacientes e psicólogos com atendimento seguro e humano.</h1>
+                <p class="lede">Onix Psicologia organiza perfis, agenda, pagamentos e salas virtuais em uma única plataforma para que cada paciente encontre o profissional certo.</p>
+                <div class="hero-actions">
+                    <a class="primary" href="#">Começar agora</a>
+                    <a class="link" href="#dados">Ver modelo no Firebase</a>
+                </div>
+                <div class="pill-row">
+                    <span class="pill">Match inteligente</span>
+                    <span class="pill">Agenda com checkout</span>
+                    <span class="pill">Sala de vídeo segura</span>
+                </div>
+            </div>
+            <div class="hero-panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="label">Próxima consulta</p>
+                        <strong>Hoje, 19h30</strong>
+                        <p class="muted">com Dra. Livia Andrade • CRP 06/123456</p>
+                    </div>
+                    <span class="status online">Sala ativa</span>
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <span>Paciente</span>
+                        <strong>Mariana Rocha</strong>
+                    </div>
+                    <div class="row">
+                        <span>Status</span>
+                        <strong>Agendado</strong>
+                    </div>
+                    <div class="row">
+                        <span>Room ID</span>
+                        <code>room_9f3a21</code>
+                    </div>
+                    <div class="presence">
+                        <div class="presence-item">
+                            <span class="dot online"></span>
+                            <p>Dra. Livia <span class="muted">online</span></p>
+                        </div>
+                        <div class="presence-item">
+                            <span class="dot offline"></span>
+                            <p>Mariana <span class="muted">aguardando</span></p>
+                        </div>
+                    </div>
+                    <button class="panel-button">Entrar na consulta</button>
+                    <p class="hint">O botão é habilitado apenas no horário marcado.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="grid-section" id="fluxo">
+            <div class="section-header">
+                <p class="eyebrow">Fluxo operacional</p>
+                <h2>Do agendamento à sala virtual.</h2>
+                <p>Automatize as etapas críticas para reduzir no-shows e garantir segurança: escolha de psicólogo, pagamento e geração da sala de vídeo.</p>
+            </div>
+            <div class="steps">
+                <article class="card">
+                    <p class="label">01 • Agendamento</p>
+                    <h3>Paciente escolhe horário</h3>
+                    <p>Disponibilizamos slots públicos por psicólogo. O paciente seleciona e reserva.</p>
+                </article>
+                <article class="card">
+                    <p class="label">02 • Pagamento</p>
+                    <h3>Checkout integrado</h3>
+                    <p>Stripe ou Mercado Pago confirma a transação antes de liberar a consulta.</p>
+                </article>
+                <article class="card">
+                    <p class="label">03 • Confirmação</p>
+                    <h3>Criação da sala virtual</h3>
+                    <p>Cloud Function gera o <code>room_id</code> na API de vídeo e dispara e-mails para ambos.</p>
+                </article>
+                <article class="card">
+                    <p class="label">04 • Consulta</p>
+                    <h3>Acesso seguro</h3>
+                    <p>Botão "Entrar na consulta" fica ativo no horário. Presença é monitorada em tempo real.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="grid-section" id="dados">
+            <div class="section-header">
+                <p class="eyebrow">Modelo no Firebase</p>
+                <h2>Coleções essenciais.</h2>
+                <p>Organize perfis, consultas e prontuários com regras claras e dados protegidos.</p>
+            </div>
+            <div class="data-grid">
+                <article class="data-card">
+                    <div class="data-head">
+                        <p class="label">users</p>
+                        <span class="badge">Auth + perfil</span>
+                    </div>
+                    <ul>
+                        <li><strong>uid</strong>: ID do Firebase Auth</li>
+                        <li><strong>tipo</strong>: paciente | psicologo</li>
+                        <li><strong>perfil</strong>: nome, foto, CRP, bio</li>
+                    </ul>
+                </article>
+                <article class="data-card">
+                    <div class="data-head">
+                        <p class="label">appointments</p>
+                        <span class="badge warm">Agenda</span>
+                    </div>
+                    <ul>
+                        <li><strong>paciente_id</strong> → users</li>
+                        <li><strong>psicologo_id</strong> → users</li>
+                        <li><strong>data_hora</strong>: timestamp</li>
+                        <li><strong>status</strong>: agendado | concluido | cancelado</li>
+                        <li><strong>room_id</strong>: id da sala de vídeo</li>
+                    </ul>
+                </article>
+                <article class="data-card">
+                    <div class="data-head">
+                        <p class="label">medical_records</p>
+                        <span class="badge neutral">Prontuários</span>
+                    </div>
+                    <ul>
+                        <li><strong>psicologo_id</strong>: dono do prontuário</li>
+                        <li><strong>paciente_id</strong>: relação 1:1</li>
+                        <li><strong>notas</strong>: sessões, anexos, evoluções</li>
+                        <li><strong>permissão</strong>: apenas o psicólogo pode ler/escrever</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <section class="grid-section" id="seguranca">
+            <div class="section-header">
+                <p class="eyebrow">Segurança e conformidade</p>
+                <h2>Privacidade em primeiro lugar.</h2>
+                <p>Regras do Firestore isolam dados sensíveis, enquanto logs e auditoria registram cada alteração em prontuários.</p>
+            </div>
+            <div class="guardrails">
+                <div class="guard">
+                    <h3>Regras de acesso</h3>
+                    <p>Psicólogos leem e escrevem apenas seus <code>medical_records</code>. Pacientes podem ler seus próprios dados de perfil e histórico de consultas.</p>
+                </div>
+                <div class="guard">
+                    <h3>Monitoramento</h3>
+                    <p>Presença em sala de espera é acompanhada em tempo real para liberar a consulta somente quando ambos estão online.</p>
+                </div>
+                <div class="guard">
+                    <h3>Alertas</h3>
+                    <p>Envio de e-mail e push para confirmações, reagendamentos e lembretes automáticos reduz faltas.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="cta-copy">
+                <p class="eyebrow">Comece em minutos</p>
+                <h2>Lance sua clínica virtual com a Onix Psicologia.</h2>
+                <p>Perfis verificados, agenda sincronizada e videochamada pronta para uso.</p>
+            </div>
+            <div class="cta-actions">
+                <a class="primary" href="#">Criar conta de paciente</a>
+                <a class="ghost" href="#">Cadastrar como psicólogo</a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
